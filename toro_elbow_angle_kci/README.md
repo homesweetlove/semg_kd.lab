@@ -55,7 +55,8 @@
 | `eval_toro_control.py` | 통제 실험(조기 종료 기준만 맞춤) | `control*.{json,md}` |
 | `eval_toro_calibration.py` | 소량 데이터 보정 | `calibration*.{json,md}` |
 | `eval_toro_per_angle.py` | 각도별 정확도, 혼동행렬, 추론 시간 | `per_angle.md` |
-| `make_figures.py` | 논문 그림 5개 | `figures/` |
+| `make_figures.py` | 한글 라벨 그림 5개(분석용). 5번 그림의 예측 시계열 캐시(`figures/fig5_predictions.npz`)도 만듭니다 | `figures/` |
+| `make_figures_en.py` | 영문 라벨 그림 5개(논문 수록본, 단 너비 약 8.3 cm·전폭 약 17 cm, 흑백 인쇄에서도 구분되는 색). 캐시가 없으면 `make_figures.py`를 먼저 실행합니다 | `figures_en/` |
 | `train_toro_features_mlp.py` | 윈도우·특징 생성과 MLP 학습의 공용 코드 | – |
 | `train_toro_stft_cnn.py` | STFT 계산 함수 (STFT-CNN이 사용) | – |
 
@@ -77,6 +78,7 @@ python eval_toro_control.py                                   # 약 4분
 python eval_toro_calibration.py --cs 25,50,100                # 약 10분
 python eval_toro_per_angle.py                                 # 약 4분
 python make_figures.py
+python make_figures_en.py
 ```
 
 스크립트는 결과를 이 폴더의 `toro_loso_benchmark/`에 저장하므로, 이 폴더에서 실행해야 합니다. 시드를 고정했지만 CPU와 라이브러리 버전에 따라 소수 셋째 자리 이후는 달라질 수 있습니다.
