@@ -1,5 +1,6 @@
 """English-label figures sized for the journal layout (column width 3.25 in, full width 6.7 in). Writes figures_en/*.png"""
 import json
+import re
 from pathlib import Path
 
 import matplotlib
@@ -8,6 +9,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.colors import LinearSegmentedColormap
 
 ROOT = Path(__file__).parent
 D = ROOT / "toro_loso_benchmark"
@@ -160,6 +162,42 @@ def fig5():
     save(fig, "fig5_timeseries")
 
 
+def conf_matrix():
+    """Row-normalised confusion matrix (% of each true class), parsed from per_angle.md."""
+    lines = (D / "per_angle.md").read_text(encoding="utf-8").splitlines()
+    i = [k for k, l in enumerate(lines) if "혼동행렬" in l][0]
+    rows = []
+    for l in lines[i + 1:]:
+        if re.match(r"^\| \d+° \|", l):
+            cells = [c.strip() for c in l.strip().strip("|").split("|")]
+            rows.append([int(x) for x in cells[1:]])
+    assert len(rows) == 7 and all(len(r) == 7 for r in rows)
+    return np.array(rows)
+
+
+def fig6():
+    m = conf_matrix()
+    fig, ax = plt.subplots(figsize=(COL, 2.7))
+    ax.imshow(m, cmap=LinearSegmentedColormap.from_list("blue", ["#ffffff", BLUE]), vmin=0, vmax=100, aspect="equal")
+    ticks = [f"{15 * k}" for k in range(7)]
+    ax.set_xticks(range(7)); ax.set_xticklabels(ticks)
+    ax.set_yticks(range(7)); ax.set_yticklabels(ticks)
+    ax.set_xlabel("Predicted class (°)")
+    ax.set_ylabel("True class (°)")
+    for s in ax.spines.values():
+        s.set_visible(False)
+    ax.tick_params(length=0)
+    ax.set_xticks(np.arange(-0.5, 7, 1), minor=True); ax.set_yticks(np.arange(-0.5, 7, 1), minor=True)
+    ax.grid(which="minor", color="#d4d3ce", lw=0.5)
+    ax.tick_params(which="minor", length=0)
+    for i in range(7):
+        for j in range(7):
+            if m[i, j] >= 1:
+                ax.text(j, i, f"{m[i, j]}", ha="center", va="center", fontsize=6.6, color="white" if m[i, j] > 50 else INK)
+    save(fig, "fig6_confusion")
+
+
+
 if __name__ == "__main__":
-    for f in (fig1, fig2, fig3, fig4, fig5):
+    for f in (fig1, fig2, fig3, fig4, fig5, fig6):
         f()
