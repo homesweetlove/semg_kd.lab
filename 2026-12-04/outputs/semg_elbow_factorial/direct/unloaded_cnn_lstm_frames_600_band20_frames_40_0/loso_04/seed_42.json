@@ -1,0 +1,81 @@
+{
+  "family": "cnn_lstm_frames",
+  "ms": 600,
+  "preprocess": "band20",
+  "kind": "frames",
+  "context_hop": 40,
+  "lags": 0,
+  "panel": "unloaded",
+  "input_key": "unloaded_600_band20_frames_40_0",
+  "base_ms": 600,
+  "split": "loso",
+  "fold": 4,
+  "seed": 42,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_smooth_l1": 0.389951732516044,
+      "validation_mae_scaled": 0.23896552622318268
+    },
+    {
+      "epoch": 2,
+      "train_smooth_l1": 0.15546091590573902,
+      "validation_mae_scaled": 0.15740163624286652
+    },
+    {
+      "epoch": 3,
+      "train_smooth_l1": 0.0690592161637924,
+      "validation_mae_scaled": 0.16251392662525177
+    },
+    {
+      "epoch": 4,
+      "train_smooth_l1": 0.03985653225584931,
+      "validation_mae_scaled": 0.10012216120958328
+    },
+    {
+      "epoch": 5,
+      "train_smooth_l1": 0.03327659611385583,
+      "validation_mae_scaled": 0.11204323172569275
+    },
+    {
+      "epoch": 6,
+      "train_smooth_l1": 0.03071186122555263,
+      "validation_mae_scaled": 0.0774848684668541
+    },
+    {
+      "epoch": 7,
+      "train_smooth_l1": 0.030584652596430614,
+      "validation_mae_scaled": 0.10675723850727081
+    },
+    {
+      "epoch": 8,
+      "train_smooth_l1": 0.02804305673303423,
+      "validation_mae_scaled": 0.10463596135377884
+    },
+    {
+      "epoch": 9,
+      "train_smooth_l1": 0.026492322003755727,
+      "validation_mae_scaled": 0.08364623785018921
+    },
+    {
+      "epoch": 10,
+      "train_smooth_l1": 0.025386215428949872,
+      "validation_mae_scaled": 0.08924400806427002
+    },
+    {
+      "epoch": 11,
+      "train_smooth_l1": 0.024830827667727852,
+      "validation_mae_scaled": 0.1115325316786766
+    }
+  ],
+  "best_epoch": 6,
+  "training_seconds": 3.5400902000255883,
+  "train_n": 9740,
+  "validation_n": 929,
+  "prediction_n": 976,
+  "scored": "test",
+  "parameters": 3593,
+  "trainable_parameters": 3593,
+  "checkpoint_bytes": 19129,
+  "prediction_file": "direct\\unloaded_cnn_lstm_frames_600_band20_frames_40_0\\loso_04\\seed_42.npz"
+}

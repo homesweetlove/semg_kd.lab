@@ -1,0 +1,881 @@
+{
+  "recipes": {
+    "screen": {
+      "max_epochs": 12,
+      "min_epochs": 7,
+      "patience": 4,
+      "batch": 256,
+      "lr": 0.004,
+      "wd": 0.001,
+      "beta": 0.1,
+      "cap": 2048
+    },
+    "bridge": {
+      "max_epochs": 20,
+      "min_epochs": 9,
+      "patience": 5,
+      "batch": 512,
+      "lr": 0.004,
+      "wd": 0.001,
+      "beta": 0.1,
+      "cap": null
+    },
+    "historic": {
+      "max_epochs": 120,
+      "min_epochs": 9,
+      "patience": 25,
+      "batch": 128,
+      "lr": 0.001,
+      "wd": 0.01,
+      "beta": 0.05,
+      "cap": null
+    }
+  },
+  "seeds": [
+    42,
+    43
+  ],
+  "python": "3.14.7",
+  "torch": "2.14.0+cpu",
+  "numpy": "2.5.3",
+  "code": {
+    "design.py": "eb4681ca0ac0fca4c9010a0eece679b83caaa5b4397997271a021817db6ab0d5",
+    "prepare_inputs.py": "9bb45b8bed443e399e07c3ebdfc019058c459521f8ee91679ddaee9e11aaa7f0",
+    "run_controls.py": "8f0cebffdddb26c3d989e051292f736c5959fbc2ca2a746ce4d3936e1382d351"
+  },
+  "cases": {
+    "features": [
+      {
+        "name": "block_small_800",
+        "study": "features",
+        "family": "mlp",
+        "ms": 800,
+        "source": "block800",
+        "budget": 8929,
+        "mode": "",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "block_large_800",
+        "study": "features",
+        "family": "mlp",
+        "ms": 800,
+        "source": "block800",
+        "budget": 57985,
+        "mode": "",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "block_small_1000",
+        "study": "features",
+        "family": "mlp",
+        "ms": 1000,
+        "source": "block1000",
+        "budget": 8929,
+        "mode": "",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "legacy_full_small",
+        "study": "features",
+        "family": "mlp",
+        "ms": 800,
+        "source": "v_full800",
+        "budget": 8929,
+        "mode": "",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "legacy_full",
+        "study": "features",
+        "family": "mlp",
+        "ms": 800,
+        "source": "v_full800",
+        "budget": 57985,
+        "mode": "",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "legacy_current600",
+        "study": "features",
+        "family": "mlp",
+        "ms": 600,
+        "source": "v_full600",
+        "budget": 57985,
+        "mode": "",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "legacy_concat",
+        "study": "features",
+        "family": "mlp",
+        "ms": 800,
+        "source": "v_concat",
+        "budget": 57985,
+        "mode": "",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "legacy_delta",
+        "study": "features",
+        "family": "mlp",
+        "ms": 800,
+        "source": "v_delta",
+        "budget": 57985,
+        "mode": "",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "legacy_joint",
+        "study": "features",
+        "family": "mlp",
+        "ms": 800,
+        "source": "v_joint",
+        "budget": 57985,
+        "mode": "",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "legacy_delta_no_amplitude",
+        "study": "features",
+        "family": "mlp",
+        "ms": 800,
+        "source": "v_delta",
+        "budget": 57985,
+        "mode": "no_amplitude",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "legacy_delta_no_frequency",
+        "study": "features",
+        "family": "mlp",
+        "ms": 800,
+        "source": "v_delta",
+        "budget": 57985,
+        "mode": "no_frequency",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "legacy_delta_no_thirds",
+        "study": "features",
+        "family": "mlp",
+        "ms": 800,
+        "source": "v_delta",
+        "budget": 57985,
+        "mode": "no_thirds",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "legacy_delta_legacy_recipe",
+        "study": "features",
+        "family": "mlp",
+        "ms": 800,
+        "source": "v_delta",
+        "budget": 57985,
+        "mode": "",
+        "recipe": "historic",
+        "alignment": 0
+      },
+      {
+        "name": "legacy_delta_wider_first",
+        "study": "features",
+        "family": "mlp",
+        "ms": 800,
+        "source": "v_delta",
+        "budget": 57985,
+        "mode": "136x38",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "legacy_delta_zero_init",
+        "study": "features",
+        "family": "mlp",
+        "ms": 800,
+        "source": "v_zero",
+        "budget": 57985,
+        "mode": "",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "legacy_delta_continuous_filter",
+        "study": "features",
+        "family": "mlp",
+        "ms": 800,
+        "source": "v_cont",
+        "budget": 57985,
+        "mode": "",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "legacy_delta_angle_selected_history",
+        "study": "features",
+        "family": "mlp",
+        "ms": 800,
+        "source": "v_oracle",
+        "budget": 57985,
+        "mode": "",
+        "recipe": "bridge",
+        "alignment": 0
+      }
+    ],
+    "budget": [
+      {
+        "name": "mlp_800_5000",
+        "study": "budget",
+        "family": "mlp",
+        "ms": 800,
+        "source": "block800",
+        "budget": 5000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "mlp_800_10000",
+        "study": "budget",
+        "family": "mlp",
+        "ms": 800,
+        "source": "block800",
+        "budget": 10000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "mlp_800_30000",
+        "study": "budget",
+        "family": "mlp",
+        "ms": 800,
+        "source": "block800",
+        "budget": 30000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "mlp_800_60000",
+        "study": "budget",
+        "family": "mlp",
+        "ms": 800,
+        "source": "block800",
+        "budget": 60000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "mlp_800_100000",
+        "study": "budget",
+        "family": "mlp",
+        "ms": 800,
+        "source": "block800",
+        "budget": 100000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "mlp_400_10000",
+        "study": "budget",
+        "family": "mlp",
+        "ms": 400,
+        "source": "block400",
+        "budget": 10000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "mlp_1500_10000",
+        "study": "budget",
+        "family": "mlp",
+        "ms": 1500,
+        "source": "block1500",
+        "budget": 10000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "cnn1d_800_5000",
+        "study": "budget",
+        "family": "cnn1d",
+        "ms": 800,
+        "source": "block800",
+        "budget": 5000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "cnn1d_800_10000",
+        "study": "budget",
+        "family": "cnn1d",
+        "ms": 800,
+        "source": "block800",
+        "budget": 10000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "cnn1d_800_30000",
+        "study": "budget",
+        "family": "cnn1d",
+        "ms": 800,
+        "source": "block800",
+        "budget": 30000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "cnn1d_800_60000",
+        "study": "budget",
+        "family": "cnn1d",
+        "ms": 800,
+        "source": "block800",
+        "budget": 60000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "cnn1d_800_100000",
+        "study": "budget",
+        "family": "cnn1d",
+        "ms": 800,
+        "source": "block800",
+        "budget": 100000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "cnn1d_400_10000",
+        "study": "budget",
+        "family": "cnn1d",
+        "ms": 400,
+        "source": "block400",
+        "budget": 10000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "cnn1d_1500_10000",
+        "study": "budget",
+        "family": "cnn1d",
+        "ms": 1500,
+        "source": "block1500",
+        "budget": 10000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "lstm_800_5000",
+        "study": "budget",
+        "family": "lstm",
+        "ms": 800,
+        "source": "block800",
+        "budget": 5000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "lstm_800_10000",
+        "study": "budget",
+        "family": "lstm",
+        "ms": 800,
+        "source": "block800",
+        "budget": 10000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "lstm_800_30000",
+        "study": "budget",
+        "family": "lstm",
+        "ms": 800,
+        "source": "block800",
+        "budget": 30000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "lstm_800_60000",
+        "study": "budget",
+        "family": "lstm",
+        "ms": 800,
+        "source": "block800",
+        "budget": 60000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "lstm_800_100000",
+        "study": "budget",
+        "family": "lstm",
+        "ms": 800,
+        "source": "block800",
+        "budget": 100000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "lstm_400_10000",
+        "study": "budget",
+        "family": "lstm",
+        "ms": 400,
+        "source": "block400",
+        "budget": 10000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "lstm_1500_10000",
+        "study": "budget",
+        "family": "lstm",
+        "ms": 1500,
+        "source": "block1500",
+        "budget": 10000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "gru_800_5000",
+        "study": "budget",
+        "family": "gru",
+        "ms": 800,
+        "source": "block800",
+        "budget": 5000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "gru_800_10000",
+        "study": "budget",
+        "family": "gru",
+        "ms": 800,
+        "source": "block800",
+        "budget": 10000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "gru_800_30000",
+        "study": "budget",
+        "family": "gru",
+        "ms": 800,
+        "source": "block800",
+        "budget": 30000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "gru_800_60000",
+        "study": "budget",
+        "family": "gru",
+        "ms": 800,
+        "source": "block800",
+        "budget": 60000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "gru_800_100000",
+        "study": "budget",
+        "family": "gru",
+        "ms": 800,
+        "source": "block800",
+        "budget": 100000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "gru_400_10000",
+        "study": "budget",
+        "family": "gru",
+        "ms": 400,
+        "source": "block400",
+        "budget": 10000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "gru_1500_10000",
+        "study": "budget",
+        "family": "gru",
+        "ms": 1500,
+        "source": "block1500",
+        "budget": 10000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "tcn_800_5000",
+        "study": "budget",
+        "family": "tcn",
+        "ms": 800,
+        "source": "block800",
+        "budget": 5000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "tcn_800_10000",
+        "study": "budget",
+        "family": "tcn",
+        "ms": 800,
+        "source": "block800",
+        "budget": 10000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "tcn_800_30000",
+        "study": "budget",
+        "family": "tcn",
+        "ms": 800,
+        "source": "block800",
+        "budget": 30000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "tcn_800_60000",
+        "study": "budget",
+        "family": "tcn",
+        "ms": 800,
+        "source": "block800",
+        "budget": 60000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "tcn_800_100000",
+        "study": "budget",
+        "family": "tcn",
+        "ms": 800,
+        "source": "block800",
+        "budget": 100000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "tcn_400_10000",
+        "study": "budget",
+        "family": "tcn",
+        "ms": 400,
+        "source": "block400",
+        "budget": 10000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "tcn_1500_10000",
+        "study": "budget",
+        "family": "tcn",
+        "ms": 1500,
+        "source": "block1500",
+        "budget": 10000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "transformer_800_5000",
+        "study": "budget",
+        "family": "transformer",
+        "ms": 800,
+        "source": "block800",
+        "budget": 5000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "transformer_800_10000",
+        "study": "budget",
+        "family": "transformer",
+        "ms": 800,
+        "source": "block800",
+        "budget": 10000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "transformer_800_30000",
+        "study": "budget",
+        "family": "transformer",
+        "ms": 800,
+        "source": "block800",
+        "budget": 30000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "transformer_800_60000",
+        "study": "budget",
+        "family": "transformer",
+        "ms": 800,
+        "source": "block800",
+        "budget": 60000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "transformer_800_100000",
+        "study": "budget",
+        "family": "transformer",
+        "ms": 800,
+        "source": "block800",
+        "budget": 100000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "transformer_400_10000",
+        "study": "budget",
+        "family": "transformer",
+        "ms": 400,
+        "source": "block400",
+        "budget": 10000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "transformer_1500_10000",
+        "study": "budget",
+        "family": "transformer",
+        "ms": 1500,
+        "source": "block1500",
+        "budget": 10000,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      }
+    ],
+    "cnn": [
+      {
+        "name": "late_mean_500",
+        "study": "cnn",
+        "family": "cnn1d",
+        "ms": 500,
+        "source": "block500",
+        "budget": 0,
+        "mode": "late_mean",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "dilated_500",
+        "study": "cnn",
+        "family": "cnn1d",
+        "ms": 500,
+        "source": "block500",
+        "budget": 0,
+        "mode": "dilated",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "causal_padding_500",
+        "study": "cnn",
+        "family": "cnn1d",
+        "ms": 500,
+        "source": "block500",
+        "budget": 0,
+        "mode": "causal_padding",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "late_mean_2000",
+        "study": "cnn",
+        "family": "cnn1d",
+        "ms": 2000,
+        "source": "block2000",
+        "budget": 0,
+        "mode": "late_mean",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "dilated_2000",
+        "study": "cnn",
+        "family": "cnn1d",
+        "ms": 2000,
+        "source": "block2000",
+        "budget": 0,
+        "mode": "dilated",
+        "recipe": "bridge",
+        "alignment": 0
+      },
+      {
+        "name": "causal_padding_2000",
+        "study": "cnn",
+        "family": "cnn1d",
+        "ms": 2000,
+        "source": "block2000",
+        "budget": 0,
+        "mode": "causal_padding",
+        "recipe": "bridge",
+        "alignment": 0
+      }
+    ],
+    "ruelas": [
+      {
+        "name": "band20",
+        "study": "ruelas",
+        "family": "ruelas",
+        "ms": 600,
+        "source": "r_band20",
+        "budget": 0,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "band15",
+        "study": "ruelas",
+        "family": "ruelas",
+        "ms": 600,
+        "source": "r_band15",
+        "budget": 0,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "notch_band15",
+        "study": "ruelas",
+        "family": "ruelas",
+        "ms": 600,
+        "source": "r_notch_band15",
+        "budget": 0,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "tkeo_band15",
+        "study": "ruelas",
+        "family": "ruelas",
+        "ms": 600,
+        "source": "r_tkeo_band15",
+        "budget": 0,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "notch_tkeo_band15",
+        "study": "ruelas",
+        "family": "ruelas",
+        "ms": 600,
+        "source": "r_native",
+        "budget": 0,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "notch_band15_tkeo",
+        "study": "ruelas",
+        "family": "ruelas",
+        "ms": 600,
+        "source": "r_reorder",
+        "budget": 0,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "offline_zero_phase",
+        "study": "ruelas",
+        "family": "ruelas",
+        "ms": 600,
+        "source": "r_offline",
+        "budget": 0,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "robust_normalization",
+        "study": "ruelas",
+        "family": "ruelas",
+        "ms": 600,
+        "source": "r_native",
+        "budget": 0,
+        "mode": "robust",
+        "recipe": "screen",
+        "alignment": 0
+      },
+      {
+        "name": "target_minus40",
+        "study": "ruelas",
+        "family": "ruelas",
+        "ms": 600,
+        "source": "r_native",
+        "budget": 0,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": -40
+      },
+      {
+        "name": "target_plus40",
+        "study": "ruelas",
+        "family": "ruelas",
+        "ms": 600,
+        "source": "r_native",
+        "budget": 0,
+        "mode": "",
+        "recipe": "screen",
+        "alignment": 40
+      }
+    ]
+  }
+}

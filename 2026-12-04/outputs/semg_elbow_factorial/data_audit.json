@@ -1,0 +1,423 @@
+{
+  "source": "C:\\Users\\user\\Documents\\Codex\\2026-11-17\\semg-robustness-followup\\work\\toro_flex_verified",
+  "url": "https://zenodo.org/records/7946782/files/EMG%20elbow%20dataset.zip",
+  "source_receipt_sha256": "4ee85898a89a9adfa90622a6f76aa3779336c9380edf3844bb1f531c3b7a315b",
+  "legacy_sha256": "1c8070947bf17f779418baf1413f03432bcd82ead7dd4c8f4970327473531d8d",
+  "records": [
+    "1_flex_test_0",
+    "1_flex_test_1360",
+    "1_flex_test_2270",
+    "1_flex_train_0",
+    "1_flex_train_1360",
+    "1_flex_train_2270",
+    "10_flex_test_0",
+    "10_flex_test_1360",
+    "10_flex_test_2270",
+    "10_flex_train_0",
+    "10_flex_train_1360",
+    "10_flex_train_2270",
+    "2_flex_test_0",
+    "2_flex_test_1360",
+    "2_flex_test_2270",
+    "2_flex_train_0",
+    "2_flex_train_1360",
+    "2_flex_train_2270",
+    "3_flex_test_0",
+    "3_flex_test_1360",
+    "3_flex_test_2270",
+    "3_flex_train_0",
+    "3_flex_train_1360",
+    "3_flex_train_2270",
+    "4_flex_test_0",
+    "4_flex_test_1360",
+    "4_flex_test_2270",
+    "4_flex_train_0",
+    "4_flex_train_1360",
+    "4_flex_train_2270",
+    "5_flex_test_0",
+    "5_flex_test_1360",
+    "5_flex_test_2270",
+    "5_flex_train_0",
+    "5_flex_train_1360",
+    "5_flex_train_2270",
+    "6_flex_test_0",
+    "6_flex_test_1360",
+    "6_flex_test_2270",
+    "6_flex_train_0",
+    "6_flex_train_1360",
+    "6_flex_train_2270",
+    "7_flex_test_0",
+    "7_flex_test_1360",
+    "7_flex_test_2270",
+    "7_flex_train_0",
+    "7_flex_train_1360",
+    "7_flex_train_2270",
+    "8_flex_test_0",
+    "8_flex_test_1360",
+    "8_flex_test_2270",
+    "8_flex_train_0",
+    "8_flex_train_1360",
+    "8_flex_train_2270",
+    "9_flex_test_0",
+    "9_flex_test_1360",
+    "9_flex_test_2270",
+    "9_flex_train_0",
+    "9_flex_train_1360",
+    "9_flex_train_2270"
+  ],
+  "raw_sha256_checked": 60,
+  "matching_record_angles": true,
+  "fixed_100ms_0to90_grid_comparison": {
+    "legacy_rows": 11067,
+    "new_rows": 11070,
+    "shared_rows": 11066,
+    "legacy_only": 1,
+    "new_only": 4,
+    "target_mae_deg_shared": 0.034522128847393835
+  },
+  "causal_filter_prefix_invariance": true,
+  "panels": {
+    "full": 11070,
+    "unloaded": 11645
+  },
+  "record_folds": {
+    "0": {
+      "validation": [
+        45,
+        30,
+        57,
+        24
+      ],
+      "test": [
+        33,
+        6
+      ]
+    },
+    "1": {
+      "validation": [
+        57,
+        24,
+        9,
+        42
+      ],
+      "test": [
+        45,
+        30
+      ]
+    },
+    "2": {
+      "validation": [
+        9,
+        42,
+        27,
+        12
+      ],
+      "test": [
+        57,
+        24
+      ]
+    },
+    "3": {
+      "validation": [
+        27,
+        12,
+        39,
+        0
+      ],
+      "test": [
+        9,
+        42
+      ]
+    },
+    "4": {
+      "validation": [
+        39,
+        0,
+        3,
+        18
+      ],
+      "test": [
+        27,
+        12
+      ]
+    },
+    "5": {
+      "validation": [
+        3,
+        18,
+        15,
+        48
+      ],
+      "test": [
+        39,
+        0
+      ]
+    },
+    "6": {
+      "validation": [
+        15,
+        48,
+        51,
+        36
+      ],
+      "test": [
+        3,
+        18
+      ]
+    },
+    "7": {
+      "validation": [
+        51,
+        36,
+        21,
+        54
+      ],
+      "test": [
+        15,
+        48
+      ]
+    },
+    "8": {
+      "validation": [
+        21,
+        54,
+        33,
+        6
+      ],
+      "test": [
+        51,
+        36
+      ]
+    },
+    "9": {
+      "validation": [
+        33,
+        6,
+        45,
+        30
+      ],
+      "test": [
+        21,
+        54
+      ]
+    }
+  },
+  "input_specs": [
+    {
+      "family": "transformer",
+      "ms": 600,
+      "preprocess": "band20",
+      "kind": "frames",
+      "context_hop": 100,
+      "lags": 0,
+      "panel": "full"
+    },
+    {
+      "family": "transformer",
+      "ms": 100,
+      "preprocess": "band20",
+      "kind": "frames",
+      "context_hop": 100,
+      "lags": 0,
+      "panel": "full"
+    },
+    {
+      "family": "transformer",
+      "ms": 150,
+      "preprocess": "band20",
+      "kind": "frames",
+      "context_hop": 100,
+      "lags": 0,
+      "panel": "full"
+    },
+    {
+      "family": "transformer",
+      "ms": 200,
+      "preprocess": "band20",
+      "kind": "frames",
+      "context_hop": 100,
+      "lags": 0,
+      "panel": "full"
+    },
+    {
+      "family": "transformer",
+      "ms": 250,
+      "preprocess": "band20",
+      "kind": "frames",
+      "context_hop": 100,
+      "lags": 0,
+      "panel": "full"
+    },
+    {
+      "family": "transformer",
+      "ms": 300,
+      "preprocess": "band20",
+      "kind": "frames",
+      "context_hop": 100,
+      "lags": 0,
+      "panel": "full"
+    },
+    {
+      "family": "transformer",
+      "ms": 400,
+      "preprocess": "band20",
+      "kind": "frames",
+      "context_hop": 100,
+      "lags": 0,
+      "panel": "full"
+    },
+    {
+      "family": "transformer",
+      "ms": 500,
+      "preprocess": "band20",
+      "kind": "frames",
+      "context_hop": 100,
+      "lags": 0,
+      "panel": "full"
+    },
+    {
+      "family": "cnn_lstm_frames",
+      "ms": 800,
+      "preprocess": "band20",
+      "kind": "frames",
+      "context_hop": 100,
+      "lags": 0,
+      "panel": "full"
+    },
+    {
+      "family": "transformer",
+      "ms": 1000,
+      "preprocess": "band20",
+      "kind": "frames",
+      "context_hop": 100,
+      "lags": 0,
+      "panel": "full"
+    },
+    {
+      "family": "transformer",
+      "ms": 1500,
+      "preprocess": "band20",
+      "kind": "frames",
+      "context_hop": 100,
+      "lags": 0,
+      "panel": "full"
+    },
+    {
+      "family": "transformer",
+      "ms": 2000,
+      "preprocess": "band20",
+      "kind": "frames",
+      "context_hop": 100,
+      "lags": 0,
+      "panel": "full"
+    },
+    {
+      "family": "ruelas",
+      "ms": 600,
+      "preprocess": "band20",
+      "kind": "raw",
+      "context_hop": 40,
+      "lags": 0,
+      "panel": "unloaded"
+    },
+    {
+      "family": "context_mlp",
+      "ms": 600,
+      "preprocess": "band20",
+      "kind": "ctx_delta",
+      "context_hop": 40,
+      "lags": 2,
+      "panel": "unloaded"
+    },
+    {
+      "family": "ruelas",
+      "ms": 600,
+      "preprocess": "ruelas",
+      "kind": "raw",
+      "context_hop": 40,
+      "lags": 0,
+      "panel": "unloaded"
+    },
+    {
+      "family": "context_mlp",
+      "ms": 600,
+      "preprocess": "ruelas",
+      "kind": "ctx_delta",
+      "context_hop": 40,
+      "lags": 2,
+      "panel": "unloaded"
+    },
+    {
+      "family": "cnn_lstm_frames",
+      "ms": 600,
+      "preprocess": "band20",
+      "kind": "frames",
+      "context_hop": 40,
+      "lags": 0,
+      "panel": "unloaded"
+    },
+    {
+      "family": "context_mlp",
+      "ms": 600,
+      "preprocess": "band20",
+      "kind": "ctx_delta",
+      "context_hop": 100,
+      "lags": 0,
+      "panel": "full"
+    },
+    {
+      "family": "context_mlp",
+      "ms": 700,
+      "preprocess": "band20",
+      "kind": "ctx_delta",
+      "context_hop": 100,
+      "lags": 1,
+      "panel": "full"
+    },
+    {
+      "family": "context_mlp",
+      "ms": 800,
+      "preprocess": "band20",
+      "kind": "ctx_delta",
+      "context_hop": 100,
+      "lags": 2,
+      "panel": "full"
+    },
+    {
+      "family": "context_mlp",
+      "ms": 900,
+      "preprocess": "band20",
+      "kind": "ctx_delta",
+      "context_hop": 100,
+      "lags": 3,
+      "panel": "full"
+    },
+    {
+      "family": "context_mlp",
+      "ms": 1000,
+      "preprocess": "band20",
+      "kind": "ctx_delta",
+      "context_hop": 100,
+      "lags": 4,
+      "panel": "full"
+    },
+    {
+      "family": "context_mlp",
+      "ms": 800,
+      "preprocess": "band20",
+      "kind": "ctx_full",
+      "context_hop": 100,
+      "lags": 0,
+      "panel": "full"
+    },
+    {
+      "family": "context_mlp",
+      "ms": 800,
+      "preprocess": "band20",
+      "kind": "ctx_concat",
+      "context_hop": 100,
+      "lags": 2,
+      "panel": "full"
+    }
+  ]
+}

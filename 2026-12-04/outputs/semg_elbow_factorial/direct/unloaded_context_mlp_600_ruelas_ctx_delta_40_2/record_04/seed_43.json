@@ -1,0 +1,81 @@
+{
+  "family": "context_mlp",
+  "ms": 600,
+  "preprocess": "ruelas",
+  "kind": "ctx_delta",
+  "context_hop": 40,
+  "lags": 2,
+  "panel": "unloaded",
+  "input_key": "unloaded_600_ruelas_ctx_delta_40_2",
+  "base_ms": 520,
+  "split": "record",
+  "fold": 4,
+  "seed": 43,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_smooth_l1": 0.10070368987932607,
+      "validation_mae_scaled": 0.12109897285699844
+    },
+    {
+      "epoch": 2,
+      "train_smooth_l1": 0.048676468248110755,
+      "validation_mae_scaled": 0.1150997132062912
+    },
+    {
+      "epoch": 3,
+      "train_smooth_l1": 0.03886028362758524,
+      "validation_mae_scaled": 0.10674252361059189
+    },
+    {
+      "epoch": 4,
+      "train_smooth_l1": 0.03235431560216251,
+      "validation_mae_scaled": 0.1045297309756279
+    },
+    {
+      "epoch": 5,
+      "train_smooth_l1": 0.0317028062669605,
+      "validation_mae_scaled": 0.10567416995763779
+    },
+    {
+      "epoch": 6,
+      "train_smooth_l1": 0.027268338188620934,
+      "validation_mae_scaled": 0.09858045727014542
+    },
+    {
+      "epoch": 7,
+      "train_smooth_l1": 0.024124372279178286,
+      "validation_mae_scaled": 0.1038530096411705
+    },
+    {
+      "epoch": 8,
+      "train_smooth_l1": 0.023430015972219893,
+      "validation_mae_scaled": 0.09951887279748917
+    },
+    {
+      "epoch": 9,
+      "train_smooth_l1": 0.023109888795806662,
+      "validation_mae_scaled": 0.10180363059043884
+    },
+    {
+      "epoch": 10,
+      "train_smooth_l1": 0.021758745094433152,
+      "validation_mae_scaled": 0.10052675753831863
+    },
+    {
+      "epoch": 11,
+      "train_smooth_l1": 0.020451415275019928,
+      "validation_mae_scaled": 0.1027994453907013
+    }
+  ],
+  "best_epoch": 6,
+  "training_seconds": 0.8068362998310477,
+  "train_n": 7295,
+  "validation_n": 3367,
+  "prediction_n": 983,
+  "scored": "test",
+  "parameters": 57985,
+  "trainable_parameters": 57985,
+  "checkpoint_bytes": 234773,
+  "prediction_file": "direct\\unloaded_context_mlp_600_ruelas_ctx_delta_40_2\\record_04\\seed_43.npz"
+}

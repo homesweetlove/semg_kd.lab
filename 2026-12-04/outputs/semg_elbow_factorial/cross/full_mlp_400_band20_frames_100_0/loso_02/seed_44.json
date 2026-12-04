@@ -1,0 +1,91 @@
+{
+  "family": "mlp",
+  "ms": 400,
+  "preprocess": "band20",
+  "kind": "frames",
+  "context_hop": 100,
+  "lags": 0,
+  "panel": "full",
+  "input_key": "full_400_band20_frames_100_0",
+  "base_ms": 400,
+  "split": "loso",
+  "fold": 2,
+  "seed": 44,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_smooth_l1": 0.1166413832801877,
+      "validation_mae_scaled": 0.0953628346323967
+    },
+    {
+      "epoch": 2,
+      "train_smooth_l1": 0.07605690323886277,
+      "validation_mae_scaled": 0.08849064260721207
+    },
+    {
+      "epoch": 3,
+      "train_smooth_l1": 0.0649477616816491,
+      "validation_mae_scaled": 0.08299416303634644
+    },
+    {
+      "epoch": 4,
+      "train_smooth_l1": 0.06041228187525726,
+      "validation_mae_scaled": 0.08019624650478363
+    },
+    {
+      "epoch": 5,
+      "train_smooth_l1": 0.05623378907453979,
+      "validation_mae_scaled": 0.0776083916425705
+    },
+    {
+      "epoch": 6,
+      "train_smooth_l1": 0.05493513345669935,
+      "validation_mae_scaled": 0.07135959714651108
+    },
+    {
+      "epoch": 7,
+      "train_smooth_l1": 0.0510428268068775,
+      "validation_mae_scaled": 0.0700109452009201
+    },
+    {
+      "epoch": 8,
+      "train_smooth_l1": 0.049154852670066806,
+      "validation_mae_scaled": 0.06350923329591751
+    },
+    {
+      "epoch": 9,
+      "train_smooth_l1": 0.04853515112390042,
+      "validation_mae_scaled": 0.06934177130460739
+    },
+    {
+      "epoch": 10,
+      "train_smooth_l1": 0.04635278432689251,
+      "validation_mae_scaled": 0.07131096720695496
+    },
+    {
+      "epoch": 11,
+      "train_smooth_l1": 0.04519819089270974,
+      "validation_mae_scaled": 0.08043697476387024
+    },
+    {
+      "epoch": 12,
+      "train_smooth_l1": 0.0522647464731261,
+      "validation_mae_scaled": 0.06736638396978378
+    },
+    {
+      "epoch": 13,
+      "train_smooth_l1": 0.044949491887112225,
+      "validation_mae_scaled": 0.06879870593547821
+    }
+  ],
+  "best_epoch": 8,
+  "training_seconds": 0.3151962999254465,
+  "train_n": 9227,
+  "validation_n": 957,
+  "prediction_n": 886,
+  "scored": "test",
+  "parameters": 4321,
+  "trainable_parameters": 4321,
+  "checkpoint_bytes": 20181,
+  "prediction_file": "cross\\full_mlp_400_band20_frames_100_0\\loso_02\\seed_44.npz"
+}

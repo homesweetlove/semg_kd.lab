@@ -1,0 +1,251 @@
+{
+  "H1": {
+    "subjects": 10,
+    "statistic": 1624.8796802631514,
+    "p_exact": 0.001953125,
+    "between_condition_rmse_interaction_deg": 0.47505550556738324
+  },
+  "H1_exploratory_sensitivity": {
+    "no_1d_cnn": {
+      "subjects": 10,
+      "statistic": 194.60062626757087,
+      "p_exact": 0.00390625,
+      "between_condition_rmse_interaction_deg": 0.1800928585792946
+    },
+    "up_to_1000_ms": {
+      "subjects": 10,
+      "statistic": 393.4406700699752,
+      "p_exact": 0.001953125,
+      "between_condition_rmse_interaction_deg": 0.2560731243447124
+    }
+  },
+  "H4_ranking": {
+    "spearman": 0.8285714285714287,
+    "model_errors": {
+      "unloaded_cnn_lstm_frames_600_band20_frames_40_0": {
+        "loso": 10.580538183598751,
+        "record": 9.932697015673515
+      },
+      "unloaded_context_mlp_600_band20_ctx_delta_40_2": {
+        "loso": 10.805775059695627,
+        "record": 9.75081961503216
+      },
+      "unloaded_context_mlp_600_ruelas_ctx_delta_40_2": {
+        "loso": 15.4933581602395,
+        "record": 12.222963876862895
+      },
+      "unloaded_mlp_600_band20_frames_40_0": {
+        "loso": 10.569105214224255,
+        "record": 9.915919623203859
+      },
+      "unloaded_ruelas_600_band20_raw_40_0": {
+        "loso": 11.763072249577682,
+        "record": 11.146415989062419
+      },
+      "unloaded_ruelas_600_ruelas_raw_40_0": {
+        "loso": 23.358954863597074,
+        "record": 19.57608687597573
+      }
+    }
+  },
+  "contrasts": [
+    {
+      "contrast": "H2_early_minus_late_RMSE_gain_per_100ms",
+      "subjects": 10,
+      "mean_difference": 1.0011601412224036,
+      "ci_low": 0.8351717592264629,
+      "ci_high": 1.1557186831803166,
+      "p_exact": 0.001953125,
+      "p_holm_within_hypothesis": 0.001953125
+    },
+    {
+      "contrast": "H5_full_context_mlp_800_band20_ctx_delta_100_2_minus_full_context_mlp_800_band20_ctx_full_100_0",
+      "subjects": 10,
+      "mean_difference": -0.29719756263674924,
+      "ci_low": -0.8400782395245052,
+      "ci_high": 0.12135031906844941,
+      "p_exact": 0.333984375,
+      "p_holm_within_hypothesis": 0.66796875
+    },
+    {
+      "contrast": "H5_full_context_mlp_800_band20_ctx_delta_100_2_minus_full_context_mlp_800_band20_ctx_concat_100_2",
+      "subjects": 10,
+      "mean_difference": -0.03753835175885998,
+      "ci_low": -0.34997490201701104,
+      "ci_high": 0.29631179041148964,
+      "p_exact": 0.814453125,
+      "p_holm_within_hypothesis": 0.814453125
+    },
+    {
+      "contrast": "H5_full_context_mlp_800_band20_ctx_delta_100_2_minus_full_cnn_lstm_frames_800_band20_frames_100_0",
+      "subjects": 10,
+      "mean_difference": -1.070286395733548,
+      "ci_low": -2.053504029546301,
+      "ci_high": -0.17637128352013592,
+      "p_exact": 0.046875,
+      "p_holm_within_hypothesis": 0.140625
+    },
+    {
+      "contrast": "H3_context_mlp_minus_mlp_at_800ms",
+      "subjects": 10,
+      "mean_difference": -0.16406722900536375,
+      "ci_low": -0.5168217002868911,
+      "ci_high": 0.16706343271064494,
+      "p_exact": 0.392578125,
+      "p_holm_within_hypothesis": 0.78515625
+    },
+    {
+      "contrast": "H3_context_mlp_minus_cnn1d_at_800ms",
+      "subjects": 10,
+      "mean_difference": -1.4074305975135826,
+      "ci_low": -1.9479510661835928,
+      "ci_high": -0.7651284628164775,
+      "p_exact": 0.005859375,
+      "p_holm_within_hypothesis": 0.03515625
+    },
+    {
+      "contrast": "H3_context_mlp_minus_lstm_at_800ms",
+      "subjects": 10,
+      "mean_difference": -0.2848147165288995,
+      "ci_low": -0.9033245880652547,
+      "ci_high": 0.3178184981821253,
+      "p_exact": 0.396484375,
+      "p_holm_within_hypothesis": 0.78515625
+    },
+    {
+      "contrast": "H3_context_mlp_minus_gru_at_800ms",
+      "subjects": 10,
+      "mean_difference": -0.35392942534083166,
+      "ci_low": -0.8251709488809326,
+      "ci_high": 0.17224976025679065,
+      "p_exact": 0.216796875,
+      "p_holm_within_hypothesis": 0.650390625
+    },
+    {
+      "contrast": "H3_context_mlp_minus_tcn_at_800ms",
+      "subjects": 10,
+      "mean_difference": -0.7078411424638761,
+      "ci_low": -1.275314350155577,
+      "ci_high": -0.0028123153250118253,
+      "p_exact": 0.068359375,
+      "p_holm_within_hypothesis": 0.2734375
+    },
+    {
+      "contrast": "H3_context_mlp_minus_transformer_at_800ms",
+      "subjects": 10,
+      "mean_difference": -1.282574220315637,
+      "ci_low": -1.8328383422415868,
+      "ci_high": -0.5790738051538246,
+      "p_exact": 0.0078125,
+      "p_holm_within_hypothesis": 0.0390625
+    },
+    {
+      "contrast": "H4_loso_minus_record_unloaded_cnn_lstm_frames_600_band20_frames_40_0",
+      "subjects": 10,
+      "mean_difference": 0.6478411679252349,
+      "ci_low": 0.16053851829053983,
+      "ci_high": 1.1738027618324802,
+      "p_exact": 0.05078125,
+      "p_holm_within_hypothesis": 0.1015625
+    },
+    {
+      "contrast": "H4_loso_minus_record_unloaded_context_mlp_600_band20_ctx_delta_40_2",
+      "subjects": 10,
+      "mean_difference": 1.054955444663465,
+      "ci_low": 0.5291410081423777,
+      "ci_high": 1.5918220186755851,
+      "p_exact": 0.0078125,
+      "p_holm_within_hypothesis": 0.0390625
+    },
+    {
+      "contrast": "H4_loso_minus_record_unloaded_context_mlp_600_ruelas_ctx_delta_40_2",
+      "subjects": 10,
+      "mean_difference": 3.270394283376605,
+      "ci_low": 0.9769972650728657,
+      "ci_high": 6.81927720271413,
+      "p_exact": 0.00390625,
+      "p_holm_within_hypothesis": 0.0234375
+    },
+    {
+      "contrast": "H4_loso_minus_record_unloaded_mlp_600_band20_frames_40_0",
+      "subjects": 10,
+      "mean_difference": 0.6531855910203948,
+      "ci_low": 0.19444795322049008,
+      "ci_high": 1.1906836242093415,
+      "p_exact": 0.029296875,
+      "p_holm_within_hypothesis": 0.087890625
+    },
+    {
+      "contrast": "H4_loso_minus_record_unloaded_ruelas_600_band20_raw_40_0",
+      "subjects": 10,
+      "mean_difference": 0.6166562605152633,
+      "ci_low": -0.40475011585818055,
+      "ci_high": 1.7944389575210167,
+      "p_exact": 0.33984375,
+      "p_holm_within_hypothesis": 0.33984375
+    },
+    {
+      "contrast": "H4_loso_minus_record_unloaded_ruelas_600_ruelas_raw_40_0",
+      "subjects": 10,
+      "mean_difference": 3.7828679876213456,
+      "ci_low": 1.6673731759159298,
+      "ci_high": 6.033067460442789,
+      "p_exact": 0.009765625,
+      "p_holm_within_hypothesis": 0.0390625
+    },
+    {
+      "contrast": "Exploratory_loso_cnn_lstm_filter_change",
+      "subjects": 10,
+      "mean_difference": 11.595882614019393,
+      "ci_low": 6.088004213905484,
+      "ci_high": 17.846989958407256,
+      "p_exact": 0.001953125,
+      "p_holm_within_hypothesis": 0.01171875
+    },
+    {
+      "contrast": "Exploratory_loso_context_mlp_filter_change",
+      "subjects": 10,
+      "mean_difference": 4.687583100543874,
+      "ci_low": 1.9054633218918433,
+      "ci_high": 8.363745006128172,
+      "p_exact": 0.00390625,
+      "p_holm_within_hypothesis": 0.01171875
+    },
+    {
+      "contrast": "Exploratory_loso_difference_of_filter_changes",
+      "subjects": 10,
+      "mean_difference": 6.908299513475521,
+      "ci_low": 1.1132054716185609,
+      "ci_high": 13.198805927924948,
+      "p_exact": 0.046875,
+      "p_holm_within_hypothesis": 0.046875
+    },
+    {
+      "contrast": "Exploratory_record_cnn_lstm_filter_change",
+      "subjects": 10,
+      "mean_difference": 8.429670886913314,
+      "ci_low": 3.700824661579906,
+      "ci_high": 13.820460646991016,
+      "p_exact": 0.001953125,
+      "p_holm_within_hypothesis": 0.01171875
+    },
+    {
+      "contrast": "Exploratory_record_context_mlp_filter_change",
+      "subjects": 10,
+      "mean_difference": 2.4721442618307328,
+      "ci_low": 1.2037818578685369,
+      "ci_high": 4.001893937721694,
+      "p_exact": 0.001953125,
+      "p_holm_within_hypothesis": 0.01171875
+    },
+    {
+      "contrast": "Exploratory_record_difference_of_filter_changes",
+      "subjects": 10,
+      "mean_difference": 5.95752662508258,
+      "ci_low": 2.002272683006708,
+      "ci_high": 10.804752310622996,
+      "p_exact": 0.013671875,
+      "p_holm_within_hypothesis": 0.02734375
+    }
+  ]
+}

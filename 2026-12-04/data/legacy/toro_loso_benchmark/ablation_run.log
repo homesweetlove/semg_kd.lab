@@ -1,0 +1,19 @@
+ctx1       features  258 | RMSE 7.811 | within10 0.826 | 226s
+ctx4       features  645 | RMSE 7.518 | within10 0.838 | 212s
+win300     features  387 | RMSE 7.949 | within10 0.822 | 257s
+win1000    features  387 | RMSE 7.688 | within10 0.826 | 188s
+no_amp     features  315 | RMSE 7.889 | within10 0.822 | 171s
+no_zcssc   features  339 | RMSE 7.681 | within10 0.831 | 171s
+no_spec    features  123 | RMSE 7.414 | within10 0.846 | 171s
+no_thirds  features   99 | RMSE 7.897 | within10 0.827 | 173s
+Traceback (most recent call last):
+  File "C:\Users\user\Desktop\new\eval_toro_ablation.py", line 110, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\user\Desktop\new\eval_toro_ablation.py", line 84, in main
+    table()
+    ~~~~~^^
+  File "C:\Users\user\Desktop\new\eval_toro_ablation.py", line 105, in table
+    print("\n" + text)
+    ~~~~~^^^^^^^^^^^^^
+UnicodeEncodeError: 'cp949' codec can't encode character '\u2013' in position 274: illegal multibyte sequence

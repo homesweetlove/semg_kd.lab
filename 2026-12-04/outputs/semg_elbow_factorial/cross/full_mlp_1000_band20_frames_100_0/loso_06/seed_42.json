@@ -1,0 +1,81 @@
+{
+  "family": "mlp",
+  "ms": 1000,
+  "preprocess": "band20",
+  "kind": "frames",
+  "context_hop": 100,
+  "lags": 0,
+  "panel": "full",
+  "input_key": "full_1000_band20_frames_100_0",
+  "base_ms": 1000,
+  "split": "loso",
+  "fold": 6,
+  "seed": 42,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_smooth_l1": 0.09836841315198193,
+      "validation_mae_scaled": 0.09754928201436996
+    },
+    {
+      "epoch": 2,
+      "train_smooth_l1": 0.05750304760271316,
+      "validation_mae_scaled": 0.09576418250799179
+    },
+    {
+      "epoch": 3,
+      "train_smooth_l1": 0.04810080808681496,
+      "validation_mae_scaled": 0.08904661983251572
+    },
+    {
+      "epoch": 4,
+      "train_smooth_l1": 0.04421402322706375,
+      "validation_mae_scaled": 0.08330650627613068
+    },
+    {
+      "epoch": 5,
+      "train_smooth_l1": 0.0430496784635515,
+      "validation_mae_scaled": 0.08472172170877457
+    },
+    {
+      "epoch": 6,
+      "train_smooth_l1": 0.03940230219468135,
+      "validation_mae_scaled": 0.07530336081981659
+    },
+    {
+      "epoch": 7,
+      "train_smooth_l1": 0.03998408430846807,
+      "validation_mae_scaled": 0.08325345069169998
+    },
+    {
+      "epoch": 8,
+      "train_smooth_l1": 0.03769733022808469,
+      "validation_mae_scaled": 0.0855017751455307
+    },
+    {
+      "epoch": 9,
+      "train_smooth_l1": 0.03570613894631637,
+      "validation_mae_scaled": 0.0842149630188942
+    },
+    {
+      "epoch": 10,
+      "train_smooth_l1": 0.036391719142195696,
+      "validation_mae_scaled": 0.07845604419708252
+    },
+    {
+      "epoch": 11,
+      "train_smooth_l1": 0.033933840425128835,
+      "validation_mae_scaled": 0.07856763154268265
+    }
+  ],
+  "best_epoch": 6,
+  "training_seconds": 0.30010490003041923,
+  "train_n": 8737,
+  "validation_n": 1200,
+  "prediction_n": 1133,
+  "scored": "test",
+  "parameters": 8929,
+  "trainable_parameters": 8929,
+  "checkpoint_bytes": 38613,
+  "prediction_file": "cross\\full_mlp_1000_band20_frames_100_0\\loso_06\\seed_42.npz"
+}

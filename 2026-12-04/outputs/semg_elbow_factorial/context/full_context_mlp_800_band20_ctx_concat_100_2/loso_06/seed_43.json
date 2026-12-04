@@ -1,0 +1,96 @@
+{
+  "family": "context_mlp",
+  "ms": 800,
+  "preprocess": "band20",
+  "kind": "ctx_concat",
+  "context_hop": 100,
+  "lags": 2,
+  "panel": "full",
+  "input_key": "full_800_band20_ctx_concat_100_2",
+  "base_ms": 600,
+  "split": "loso",
+  "fold": 6,
+  "seed": 43,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_smooth_l1": 0.12526927554707676,
+      "validation_mae_scaled": 0.10452774167060852
+    },
+    {
+      "epoch": 2,
+      "train_smooth_l1": 0.05343176500313858,
+      "validation_mae_scaled": 0.08591611683368683
+    },
+    {
+      "epoch": 3,
+      "train_smooth_l1": 0.04537103765878536,
+      "validation_mae_scaled": 0.08577319979667664
+    },
+    {
+      "epoch": 4,
+      "train_smooth_l1": 0.04060182372240067,
+      "validation_mae_scaled": 0.09538571536540985
+    },
+    {
+      "epoch": 5,
+      "train_smooth_l1": 0.04133482415412852,
+      "validation_mae_scaled": 0.08784986287355423
+    },
+    {
+      "epoch": 6,
+      "train_smooth_l1": 0.03611135443049382,
+      "validation_mae_scaled": 0.08689350634813309
+    },
+    {
+      "epoch": 7,
+      "train_smooth_l1": 0.03443621144788522,
+      "validation_mae_scaled": 0.08326169848442078
+    },
+    {
+      "epoch": 8,
+      "train_smooth_l1": 0.03382897195844897,
+      "validation_mae_scaled": 0.07885801047086716
+    },
+    {
+      "epoch": 9,
+      "train_smooth_l1": 0.0328860427125567,
+      "validation_mae_scaled": 0.07565105706453323
+    },
+    {
+      "epoch": 10,
+      "train_smooth_l1": 0.03257917744073754,
+      "validation_mae_scaled": 0.07726067304611206
+    },
+    {
+      "epoch": 11,
+      "train_smooth_l1": 0.030382147443653366,
+      "validation_mae_scaled": 0.07923803478479385
+    },
+    {
+      "epoch": 12,
+      "train_smooth_l1": 0.029294052894544967,
+      "validation_mae_scaled": 0.08577672392129898
+    },
+    {
+      "epoch": 13,
+      "train_smooth_l1": 0.029382650265349693,
+      "validation_mae_scaled": 0.07585009187459946
+    },
+    {
+      "epoch": 14,
+      "train_smooth_l1": 0.02848166664509079,
+      "validation_mae_scaled": 0.08873344957828522
+    }
+  ],
+  "best_epoch": 9,
+  "training_seconds": 1.155080100055784,
+  "train_n": 8737,
+  "validation_n": 1200,
+  "prediction_n": 1133,
+  "scored": "test",
+  "parameters": 57985,
+  "trainable_parameters": 57985,
+  "checkpoint_bytes": 234773,
+  "prediction_file": "context\\full_context_mlp_800_band20_ctx_concat_100_2\\loso_06\\seed_43.npz"
+}

@@ -1,0 +1,81 @@
+{
+  "family": "context_mlp",
+  "ms": 600,
+  "preprocess": "band20",
+  "kind": "ctx_delta",
+  "context_hop": 40,
+  "lags": 2,
+  "panel": "unloaded",
+  "input_key": "unloaded_600_band20_ctx_delta_40_2",
+  "base_ms": 520,
+  "split": "loso",
+  "fold": 6,
+  "seed": 44,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_smooth_l1": 0.10901658735398588,
+      "validation_mae_scaled": 0.0847674086689949
+    },
+    {
+      "epoch": 2,
+      "train_smooth_l1": 0.04876457208703304,
+      "validation_mae_scaled": 0.07735263556241989
+    },
+    {
+      "epoch": 3,
+      "train_smooth_l1": 0.041522448509931566,
+      "validation_mae_scaled": 0.06588754802942276
+    },
+    {
+      "epoch": 4,
+      "train_smooth_l1": 0.03609891649464081,
+      "validation_mae_scaled": 0.06881088763475418
+    },
+    {
+      "epoch": 5,
+      "train_smooth_l1": 0.033164633373762,
+      "validation_mae_scaled": 0.06514900177717209
+    },
+    {
+      "epoch": 6,
+      "train_smooth_l1": 0.03102624680975388,
+      "validation_mae_scaled": 0.06132751330733299
+    },
+    {
+      "epoch": 7,
+      "train_smooth_l1": 0.0280687366580141,
+      "validation_mae_scaled": 0.06670175492763519
+    },
+    {
+      "epoch": 8,
+      "train_smooth_l1": 0.02725252763464533,
+      "validation_mae_scaled": 0.0668356791138649
+    },
+    {
+      "epoch": 9,
+      "train_smooth_l1": 0.025510998070240022,
+      "validation_mae_scaled": 0.06838757544755936
+    },
+    {
+      "epoch": 10,
+      "train_smooth_l1": 0.025273400313895324,
+      "validation_mae_scaled": 0.06384967267513275
+    },
+    {
+      "epoch": 11,
+      "train_smooth_l1": 0.023522409873789753,
+      "validation_mae_scaled": 0.06328229606151581
+    }
+  ],
+  "best_epoch": 6,
+  "training_seconds": 1.0626427000388503,
+  "train_n": 9280,
+  "validation_n": 1192,
+  "prediction_n": 1173,
+  "scored": "test",
+  "parameters": 57985,
+  "trainable_parameters": 57985,
+  "checkpoint_bytes": 234773,
+  "prediction_file": "direct\\unloaded_context_mlp_600_band20_ctx_delta_40_2\\loso_06\\seed_44.npz"
+}

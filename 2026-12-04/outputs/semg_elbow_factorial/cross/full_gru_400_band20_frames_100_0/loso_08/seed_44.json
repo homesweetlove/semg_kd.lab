@@ -1,0 +1,81 @@
+{
+  "family": "gru",
+  "ms": 400,
+  "preprocess": "band20",
+  "kind": "frames",
+  "context_hop": 100,
+  "lags": 0,
+  "panel": "full",
+  "input_key": "full_400_band20_frames_100_0",
+  "base_ms": 400,
+  "split": "loso",
+  "fold": 8,
+  "seed": 44,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_smooth_l1": 0.23376060767408316,
+      "validation_mae_scaled": 0.12772436439990997
+    },
+    {
+      "epoch": 2,
+      "train_smooth_l1": 0.09009936291520301,
+      "validation_mae_scaled": 0.1263754814863205
+    },
+    {
+      "epoch": 3,
+      "train_smooth_l1": 0.07191656040449212,
+      "validation_mae_scaled": 0.11462322622537613
+    },
+    {
+      "epoch": 4,
+      "train_smooth_l1": 0.061552568555839286,
+      "validation_mae_scaled": 0.09595463424921036
+    },
+    {
+      "epoch": 5,
+      "train_smooth_l1": 0.05363136066726732,
+      "validation_mae_scaled": 0.09321056306362152
+    },
+    {
+      "epoch": 6,
+      "train_smooth_l1": 0.049519618282177595,
+      "validation_mae_scaled": 0.0856548473238945
+    },
+    {
+      "epoch": 7,
+      "train_smooth_l1": 0.04670582890594976,
+      "validation_mae_scaled": 0.08995180577039719
+    },
+    {
+      "epoch": 8,
+      "train_smooth_l1": 0.04475471066248704,
+      "validation_mae_scaled": 0.08917783200740814
+    },
+    {
+      "epoch": 9,
+      "train_smooth_l1": 0.04373497351101442,
+      "validation_mae_scaled": 0.08663800358772278
+    },
+    {
+      "epoch": 10,
+      "train_smooth_l1": 0.04383589709483015,
+      "validation_mae_scaled": 0.09316271543502808
+    },
+    {
+      "epoch": 11,
+      "train_smooth_l1": 0.04158071293917171,
+      "validation_mae_scaled": 0.09053336828947067
+    }
+  ],
+  "best_epoch": 6,
+  "training_seconds": 0.9964896000456065,
+  "train_n": 9179,
+  "validation_n": 1002,
+  "prediction_n": 889,
+  "scored": "test",
+  "parameters": 805,
+  "trainable_parameters": 805,
+  "checkpoint_bytes": 6037,
+  "prediction_file": "cross\\full_gru_400_band20_frames_100_0\\loso_08\\seed_44.npz"
+}

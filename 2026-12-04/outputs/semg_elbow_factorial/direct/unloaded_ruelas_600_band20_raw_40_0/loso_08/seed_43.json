@@ -1,0 +1,81 @@
+{
+  "family": "ruelas",
+  "ms": 600,
+  "preprocess": "band20",
+  "kind": "raw",
+  "context_hop": 40,
+  "lags": 0,
+  "panel": "unloaded",
+  "input_key": "unloaded_600_band20_raw_40_0",
+  "base_ms": 600,
+  "split": "loso",
+  "fold": 8,
+  "seed": 43,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_smooth_l1": 0.2633912247361608,
+      "validation_mae_scaled": 0.2933419942855835
+    },
+    {
+      "epoch": 2,
+      "train_smooth_l1": 0.17734106950319029,
+      "validation_mae_scaled": 0.18534110486507416
+    },
+    {
+      "epoch": 3,
+      "train_smooth_l1": 0.08807511048030912,
+      "validation_mae_scaled": 0.14912588894367218
+    },
+    {
+      "epoch": 4,
+      "train_smooth_l1": 0.06003433389086572,
+      "validation_mae_scaled": 0.10835401713848114
+    },
+    {
+      "epoch": 5,
+      "train_smooth_l1": 0.050667071330641945,
+      "validation_mae_scaled": 0.0877688080072403
+    },
+    {
+      "epoch": 6,
+      "train_smooth_l1": 0.04479741729708387,
+      "validation_mae_scaled": 0.06336898356676102
+    },
+    {
+      "epoch": 7,
+      "train_smooth_l1": 0.04364973737241386,
+      "validation_mae_scaled": 0.06631477922201157
+    },
+    {
+      "epoch": 8,
+      "train_smooth_l1": 0.03901201283389872,
+      "validation_mae_scaled": 0.06379786133766174
+    },
+    {
+      "epoch": 9,
+      "train_smooth_l1": 0.03615258899414645,
+      "validation_mae_scaled": 0.06676025688648224
+    },
+    {
+      "epoch": 10,
+      "train_smooth_l1": 0.034684926153175415,
+      "validation_mae_scaled": 0.06918147951364517
+    },
+    {
+      "epoch": 11,
+      "train_smooth_l1": 0.03311518081326604,
+      "validation_mae_scaled": 0.068026602268219
+    }
+  ],
+  "best_epoch": 6,
+  "training_seconds": 11.987017099978402,
+  "train_n": 9702,
+  "validation_n": 1075,
+  "prediction_n": 868,
+  "scored": "test",
+  "parameters": 3905,
+  "trainable_parameters": 3905,
+  "checkpoint_bytes": 20409,
+  "prediction_file": "direct\\unloaded_ruelas_600_band20_raw_40_0\\loso_08\\seed_43.npz"
+}

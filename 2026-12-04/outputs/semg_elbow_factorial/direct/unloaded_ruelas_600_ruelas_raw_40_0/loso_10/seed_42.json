@@ -1,0 +1,81 @@
+{
+  "family": "ruelas",
+  "ms": 600,
+  "preprocess": "ruelas",
+  "kind": "raw",
+  "context_hop": 40,
+  "lags": 0,
+  "panel": "unloaded",
+  "input_key": "unloaded_600_ruelas_raw_40_0",
+  "base_ms": 600,
+  "split": "loso",
+  "fold": 10,
+  "seed": 42,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_smooth_l1": 0.36729872697626337,
+      "validation_mae_scaled": 0.27442866563796997
+    },
+    {
+      "epoch": 2,
+      "train_smooth_l1": 0.2228749482276129,
+      "validation_mae_scaled": 0.27463197708129883
+    },
+    {
+      "epoch": 3,
+      "train_smooth_l1": 0.21515960800959472,
+      "validation_mae_scaled": 0.2685944139957428
+    },
+    {
+      "epoch": 4,
+      "train_smooth_l1": 0.2113961696172593,
+      "validation_mae_scaled": 0.26539143919944763
+    },
+    {
+      "epoch": 5,
+      "train_smooth_l1": 0.19465421382266584,
+      "validation_mae_scaled": 0.22272805869579315
+    },
+    {
+      "epoch": 6,
+      "train_smooth_l1": 0.12364200741398183,
+      "validation_mae_scaled": 0.13115666806697845
+    },
+    {
+      "epoch": 7,
+      "train_smooth_l1": 0.1004250396984609,
+      "validation_mae_scaled": 0.14890067279338837
+    },
+    {
+      "epoch": 8,
+      "train_smooth_l1": 0.08973902673911442,
+      "validation_mae_scaled": 0.14408250153064728
+    },
+    {
+      "epoch": 9,
+      "train_smooth_l1": 0.0824857510776118,
+      "validation_mae_scaled": 0.13865335285663605
+    },
+    {
+      "epoch": 10,
+      "train_smooth_l1": 0.07781181735631877,
+      "validation_mae_scaled": 0.13585802912712097
+    },
+    {
+      "epoch": 11,
+      "train_smooth_l1": 0.0745380042584695,
+      "validation_mae_scaled": 0.13830317556858063
+    }
+  ],
+  "best_epoch": 6,
+  "training_seconds": 11.308763399953023,
+  "train_n": 8107,
+  "validation_n": 2357,
+  "prediction_n": 1181,
+  "scored": "test",
+  "parameters": 3905,
+  "trainable_parameters": 3905,
+  "checkpoint_bytes": 20409,
+  "prediction_file": "direct\\unloaded_ruelas_600_ruelas_raw_40_0\\loso_10\\seed_42.npz"
+}

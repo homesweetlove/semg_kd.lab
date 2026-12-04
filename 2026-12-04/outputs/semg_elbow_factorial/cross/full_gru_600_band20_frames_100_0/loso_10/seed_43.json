@@ -1,0 +1,81 @@
+{
+  "family": "gru",
+  "ms": 600,
+  "preprocess": "band20",
+  "kind": "frames",
+  "context_hop": 100,
+  "lags": 0,
+  "panel": "full",
+  "input_key": "full_600_band20_frames_100_0",
+  "base_ms": 600,
+  "split": "loso",
+  "fold": 10,
+  "seed": 43,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_smooth_l1": 0.2370811331287196,
+      "validation_mae_scaled": 0.2057497203350067
+    },
+    {
+      "epoch": 2,
+      "train_smooth_l1": 0.0959121198008395,
+      "validation_mae_scaled": 0.1365797370672226
+    },
+    {
+      "epoch": 3,
+      "train_smooth_l1": 0.06546438338256214,
+      "validation_mae_scaled": 0.12755745649337769
+    },
+    {
+      "epoch": 4,
+      "train_smooth_l1": 0.05274034698132317,
+      "validation_mae_scaled": 0.1174309179186821
+    },
+    {
+      "epoch": 5,
+      "train_smooth_l1": 0.04803673412118639,
+      "validation_mae_scaled": 0.10787960886955261
+    },
+    {
+      "epoch": 6,
+      "train_smooth_l1": 0.04542205990227375,
+      "validation_mae_scaled": 0.10188765823841095
+    },
+    {
+      "epoch": 7,
+      "train_smooth_l1": 0.043238948926084715,
+      "validation_mae_scaled": 0.10238076001405716
+    },
+    {
+      "epoch": 8,
+      "train_smooth_l1": 0.04130258321027388,
+      "validation_mae_scaled": 0.10647612810134888
+    },
+    {
+      "epoch": 9,
+      "train_smooth_l1": 0.03934429421003639,
+      "validation_mae_scaled": 0.10595671832561493
+    },
+    {
+      "epoch": 10,
+      "train_smooth_l1": 0.03747769855104113,
+      "validation_mae_scaled": 0.10668698698282242
+    },
+    {
+      "epoch": 11,
+      "train_smooth_l1": 0.03617138151931853,
+      "validation_mae_scaled": 0.10790625214576721
+    }
+  ],
+  "best_epoch": 6,
+  "training_seconds": 1.339866800000891,
+  "train_n": 7910,
+  "validation_n": 2135,
+  "prediction_n": 1025,
+  "scored": "test",
+  "parameters": 805,
+  "trainable_parameters": 805,
+  "checkpoint_bytes": 6037,
+  "prediction_file": "cross\\full_gru_600_band20_frames_100_0\\loso_10\\seed_43.npz"
+}

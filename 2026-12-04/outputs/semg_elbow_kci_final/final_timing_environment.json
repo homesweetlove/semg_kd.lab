@@ -1,0 +1,38 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",
+  "cpu_only": true,
+  "pytorch": "2.14.0+cpu",
+  "python": "3.14.7",
+  "batch": 1,
+  "threads": 1,
+  "warmups_per_fold": 50,
+  "timed_trials_per_fold": 240,
+  "clock": "perf_counter_ns",
+  "scope": "ready raw in-memory buffer",
+  "timing_seed": 42,
+  "previous_workstation": {
+    "python": "3.14.7",
+    "torch": "2.14.0+cpu",
+    "numpy": "2.5.3",
+    "cpu": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",
+    "threads": 1,
+    "dtype": "float32",
+    "batch": 1,
+    "test_record_exposure": "training subject of profiled LOSO checkpoint",
+    "timing_subject": 3,
+    "number_of_conditions": 86,
+    "includes": [
+      "causal filter reset in available buffer",
+      "features",
+      "normalization",
+      "model to scalar"
+    ],
+    "excludes": [
+      "window copying already done",
+      "signal acquisition",
+      "sensor and actuation",
+      "GPU"
+    ]
+  }
+}
