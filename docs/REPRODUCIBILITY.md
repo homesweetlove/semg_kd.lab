@@ -2,10 +2,12 @@
 
 ## 저장된 결과 표 재계산
 
+아래 명령에는 학습용 ZIP 파일이 필요하지 않습니다. 저장소 최상위에서 실행하세요. 기존 연구 환경은 아래에 별도로 기록했으며, 자동 검산은 Python 3.12와 NumPy 2.3.5를 사용합니다.
+
 이 저장소에는 결과 표를 검산할 사람별·seed별 오차, 학습 시간 요약, 실제 체크포인트의 추론 반복 로그와 확인 스크립트가 있습니다. 원본 sEMG 특징 배열과 학습 가중치는 전체 재현 묶음에서 사용합니다.
 
 ```sh
-python -m pip install numpy==2.5.3
+python -m pip install numpy==2.3.5
 python scripts/verify_results.py
 ```
 
