@@ -1,6 +1,6 @@
 # sEMG 팔꿈치 각도 추정 — 6종 지식 증류
 
-[English](README.en.md) · [결과 검산](docs/REPRODUCIBILITY.md) · [자동 검산 기록](https://github.com/homesweetlove/semg_kd.lab/actions/workflows/verify-results.yml)
+[English](README.en.md) · [결과 검산](docs/REPRODUCIBILITY.md) · [자동 검산 기록](https://github.com/homesweetlove/semg_kd.lab/actions/workflows/verify-results.yml) · [모델별 결과 비교](https://homesweetlove.github.io/work.html#semg)
 
 큰 모델의 예측을 같은 계열의 작은 모델에 증류했을 때 팔꿈치 각도 오차와 연산 시간이 얼마나 달라지는지 비교합니다. 모델마다 **큰 교사**, **작은 직접 학습 모델**, **작은 증류 모델**을 평가합니다.
 
@@ -41,3 +41,5 @@ GRU 학생의 절대 오차가 가장 낮았습니다. Transformer는 직접 학
 원래 논문 설계는 **30명 전체 학습 후 새 10명·20명에게 평가**하는 것입니다. 전체 30명 학습과 독립 평가에 앞서 여섯 교사, 직접 학생, 증류 학생의 학습 규칙과 주 지표를 고정합니다. 새 시험 집단을 구할 때는 피험자 중복, 센서 채널, 전압 단위, 각도 정의, 기록 시간 기준을 확인합니다.
 
 원본 데이터는 Mechtenberg 등(2023)의 공개 자료를 사용했습니다. [데이터 출처와 배포 조건](https://www.hsbi.de/publikationsserver/record/2290)
+
+동일한 연구 ID 체계를 사용하는 새 평가 집단은 [중복 검사 방법](docs/REPRODUCIBILITY.md#독립-평가-전-참여자-id-확인)을 참고하세요.

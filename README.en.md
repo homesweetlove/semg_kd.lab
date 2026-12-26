@@ -1,6 +1,6 @@
 # Estimating elbow angle from surface EMG
 
-[한국어](README.md) · [Results](results/six-family/comparison.csv) · [Reproduction notes](docs/REPRODUCIBILITY.md) · [Automated checks](https://github.com/homesweetlove/semg_kd.lab/actions/workflows/verify-results.yml)
+[한국어](README.md) · [Results](results/six-family/comparison.csv) · [Reproduction notes](docs/REPRODUCIBILITY.md) · [Automated checks](https://github.com/homesweetlove/semg_kd.lab/actions/workflows/verify-results.yml) · [Interactive model comparison](https://homesweetlove.github.io/work.html#semg)
 
 Does a compact model estimate elbow angle more accurately when trained with predictions from a larger model of the same family? Each comparison keeps the student architecture fixed and varies how it is trained.
 
@@ -35,3 +35,5 @@ python scripts/verify_results.py
 This recomputes the summaries and paired intervals from 1,080 student rows, 180 teacher rows and 210 timing logs. The [full training protocol](results/six-family/protocol.json) and [code](semg_distillation_study/) are available. Retraining also requires feature arrays and checkpoints from a separate local archive. Its filenames and checksums are recorded in the [reproduction guide](docs/REPRODUCIBILITY.md).
 
 The [Toro study](2026-12-04/README.md) uses a different dataset and evaluation protocol. Its errors cannot be compared directly with the table above.
+
+For cohorts using the same numeric study IDs, run `python scripts/check_holdout.py ../candidate_ids.txt --expected 10` with one ID per line outside the repository. Set the expected count to the planned cohort size. This checks ID overlap only. It cannot establish independence across datasets or replace evaluation.
