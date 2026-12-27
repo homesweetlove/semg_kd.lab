@@ -1,12 +1,56 @@
-# sEMG 팔꿈치 각도 추정 — 6종 지식 증류
+# sEMG elbow-angle estimation with knowledge distillation
 
-[English](README.en.md) · [결과 검산](docs/REPRODUCIBILITY.md) · [자동 검산 기록](https://github.com/homesweetlove/semg_kd.lab/actions/workflows/verify-results.yml) · [모델별 결과 비교](https://homesweetlove.github.io/work.html#semg)
+[한국어](README.ko.md) · [Results CSV](results/six-family/comparison.csv) · [Reproduction](docs/REPRODUCIBILITY.md) · [CI](https://github.com/homesweetlove/semg_kd.lab/actions/workflows/verify-results.yml) · [Interactive comparison](https://homesweetlove.github.io/work.html#semg)
 
-큰 모델의 예측을 같은 계열의 작은 모델에 증류했을 때 팔꿈치 각도 오차와 연산 시간이 얼마나 달라지는지 비교합니다. 모델마다 **큰 교사**, **작은 직접 학습 모델**, **작은 증류 모델**을 평가합니다.
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://github.com/homesweetlove/semg_kd.lab/actions/workflows/verify-results.yml)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.14.0-EE4C2C?logo=pytorch&logoColor=white)](semg_distillation_study/environment_versions.json)
+[![sEMG](https://img.shields.io/badge/sEMG-elbow%20angle-0A7F8C)](semg_distillation_study/FEATURE_CONTRACT.md)
+[![Knowledge Distillation](https://img.shields.io/badge/Knowledge%20Distillation-6%20families-6F42C1)](results/six-family/README.md)
+[![Verify archived metrics](https://github.com/homesweetlove/semg_kd.lab/actions/workflows/verify-results.yml/badge.svg)](https://github.com/homesweetlove/semg_kd.lab/actions/workflows/verify-results.yml)
 
-현재 완료된 실험은 30명 개발 교차검증입니다. 매 분할에서 24명으로 학습하고 6명으로 평가했으며, 학생 seed 3개와 공통 증류 가중치 0.5를 사용했습니다. 학생 180조건 중 LSTM·TCN·CNN1D의 90조건을 새로 학습했고, GRU·MLP·Transformer의 90조건은 같은 프로토콜의 기존 실행에서 검증 후 가져왔습니다.
+Participant-level comparison of direct training versus same-family knowledge distillation for elbow-angle regression from four-channel surface EMG.
 
-| 모델 | 큰 교사 MAE | 작은 직접 MAE | 작은 증류 MAE | 증류로 인한 MAE 감소 | 작은 증류 추론 |
+Each family is evaluated as a large teacher, a small student trained on labels only, and the same small student trained with teacher predictions. Distillation uses a fixed weight of 0.5.
+
+## Experimental pipeline
+
+```mermaid
+flowchart TD
+    raw["Raw 4-channel sEMG<br/>biceps short/long, triceps long/lateral"]
+    prep["Preprocessing<br/>20-450 Hz causal bandpass<br/>200 ms RMS, MAV, mean abs. difference<br/>21 x 12 log-feature history at 100 ms"]
+    cv["Participant-level CV<br/>30 people, 5 folds<br/>24 train / 6 held out"]
+    teachers["Fixed fold teachers<br/>GRU, MLP, Transformer, LSTM, TCN, CNN1D"]
+    direct["Small student<br/>direct training, weight 0.0"]
+    kd["Small student<br/>knowledge distillation, weight 0.5"]
+    eval["Evaluation<br/>person-macro MAE/RMSE<br/>paired KD effect<br/>CPU inference time"]
+
+    raw --> prep --> cv --> teachers
+    teachers --> direct
+    teachers --> kd
+    direct --> eval
+    kd --> eval
+```
+
+Inputs are extracted features, not raw voltages. Each sequence is `[N, 21, 12]`: 2.0 s of causal history at 100 ms spacing. Normalization is fit on the 24 training participants of each fold. Full column order and units are in [FEATURE_CONTRACT.md](semg_distillation_study/FEATURE_CONTRACT.md).
+
+| Setting | Value |
+|---|---|
+| Source data | [Mechtenberg et al. (2023)](https://doi.org/10.57720/2290), 30 development participants |
+| Split | 5 participant-level folds; each person held out once |
+| Student seeds | `20261113`, `20261129`, `20261207` |
+| Distillation loss | `0.5 * MSE(label) + 0.5 * MSE(teacher)` on standardized angles |
+| Training | AdamW, lr `0.001`, batch `512`, max 12 epochs, patience 4 |
+| Student conditions | 180 = 6 families × 5 folds × 3 seeds × 2 weights |
+| Fits | 90 new (LSTM, TCN, CNN1D) + 90 reused after verification (GRU, MLP, Transformer) |
+| Scope | Development CV with fixed fold teachers. Independent test not executed. |
+
+The same development folds were used for checkpoint selection and scoring. These numbers are not independent test results.
+
+## Verified experimental results
+
+Recomputed from 1,080 student rows, 180 teacher rows, and 210 timing logs by [`scripts/verify_results.py`](scripts/verify_results.py). MAE reduction is direct MAE minus distilled MAE. Positive values favor distillation.
+
+| Family | Teacher MAE | Direct MAE | Distilled MAE | MAE reduction | Distilled CPU median |
 |---|---:|---:|---:|---:|---:|
 | GRU | 18.268° | 18.372° | **18.155°** | +0.217° | 0.317 ms |
 | MLP | 18.576° | 18.375° | 18.267° | +0.108° | 0.028 ms |
@@ -15,31 +59,97 @@
 | TCN | 19.215° | 18.522° | 18.529° | −0.007° | 0.206 ms |
 | CNN1D | 19.823° | 19.808° | 19.680° | +0.128° | 0.064 ms |
 
-GRU 학생의 절대 오차가 가장 낮았습니다. Transformer는 직접 학습 대비 개선 폭이 가장 컸고, 6회 비교에 대한 보정 후 조건부 개선 구간도 +0.030°~+0.692°였습니다. 체크포인트를 고른 개발 분할에서 성능도 계산했기 때문에 이 수치를 논문의 독립 시험 결과로 해석할 수는 없습니다.
+Five families improved on average. TCN was slightly worse. GRU had the lowest distilled MAE. Transformer had the largest paired gain.
 
-작은 모델은 큰 교사보다 같은 CPU에서 약 1.1~4.0배 빨랐습니다. 이 차이는 모델 크기를 줄이는 이점입니다. 증류가 정확도에 더한 효과는 작은 직접 학습과 작은 증류를 짝지어 평가했습니다. 표의 추론 시간에는 특징 추출이나 센서 수집 시간이 포함되지 않습니다.
+| Family | Direct → distilled RMSE | Individual 95% CI | Bonferroni 95% CI | People improved | Teacher / distilled params | Teacher → distilled speedup |
+|---|---:|---:|---:|---:|---:|---:|
+| GRU | 23.478° → 23.228° | [+0.045, +0.382] | [−0.018, +0.442] | 20/30 | 153,729 / 2,761 | 2.59× |
+| MLP | 23.563° → 23.491° | [−0.102, +0.309] | [−0.172, +0.379] | 17/30 | 97,793 / 8,641 | 1.09× |
+| Transformer | 24.053° → 23.597° | [+0.121, +0.602] | **[+0.030, +0.692]** | 23/30 | 269,441 / 9,665 | 2.29× |
+| LSTM | 23.968° → 23.830° | [−0.007, +0.315] | [−0.071, +0.356] | 23/30 | 204,929 / 3,673 | 2.67× |
+| TCN | 23.776° → 23.792° | [−0.168, +0.157] | [−0.215, +0.220] | 13/30 | 154,369 / 3,169 | 3.97× |
+| CNN1D | 25.070° → 24.879° | [−0.160, +0.381] | [−0.257, +0.449] | 18/30 | 45,121 / 1,161 | 1.26× |
 
-![6종 모델의 각도 오차, 짝지은 증류 효과, CPU 추론 시간](results/six-family/six_family_comparison.png)
+Intervals are person-level bootstrap after averaging the three student seeds, conditional on fixed teachers and the development folds. After Bonferroni correction across six families, only the Transformer interval excludes zero.
 
-## 실험 구분
+CPU times are model forward passes only: 4 threads, float32, batch 1, 30 warmup + 200 measured repeats. Reported values are the median of per-checkpoint medians. Sensor acquisition and feature extraction are excluded. The 1.09–3.97× speedup is the teacher-versus-student size effect. Distillation is scored against the same-size direct student.
 
-이 페이지의 표는 Mechtenberg 등(2023)의 데이터로 모델 크기와 지식 증류의 효과를 비교한 결과입니다. [Toro 데이터 기반 연구](2026-12-04/README.md)는 별도 실험입니다. 데이터와 평가 절차가 달라 두 실험의 오차를 직접 비교할 수 없습니다.
+![Angle error, paired distillation effect, and CPU inference time for six families](results/six-family/six_family_comparison.png)
 
-[공개된 파일만으로 결과 표를 검산](docs/REPRODUCIBILITY.md)할 수 있습니다. 모델을 다시 학습하려면 별도의 특징 배열과 체크포인트가 필요합니다.
+Full MAE/RMSE, intervals, timing, and training-stage costs: [results/six-family/README.md](results/six-family/README.md).
 
-## 읽는 순서
+## Quickstart / reproducibility
 
-| 파일 | 내용 |
-|---|---|
-| [6종 결과 보고서](results/six-family/README.md) | 전체 MAE·RMSE, 신뢰구간, 추론 시간, 학습 비용 |
-| [논문 작성 노트](docs/MANUSCRIPT.md) | 연구 질문, 방법·결과에 넣을 내용, 남은 독립 검증 |
-| [재현 가이드](docs/REPRODUCIBILITY.md) | 표 재계산, 학습 코드, 전체 재현 묶음 |
-| [AI 인계 문서](AI_HANDOFF.md) | 현재 상태와 다음 실험 작업 |
+Public clone: recompute the archived tables. No feature arrays or checkpoints are required.
 
-## 다음 평가
+```sh
+python -m pip install numpy==2.3.5
+python scripts/verify_results.py
+python -m unittest discover -s scripts -p test_holdout.py -v
+```
 
-원래 논문 설계는 **30명 전체 학습 후 새 10명·20명에게 평가**하는 것입니다. 전체 30명 학습과 독립 평가에 앞서 여섯 교사, 직접 학생, 증류 학생의 학습 규칙과 주 지표를 고정합니다. 새 시험 집단을 구할 때는 피험자 중복, 센서 채널, 전압 단위, 각도 정의, 기록 시간 기준을 확인합니다.
+Expected verification line:
 
-원본 데이터는 Mechtenberg 등(2023)의 공개 자료를 사용했습니다. [데이터 출처와 배포 조건](https://www.hsbi.de/publikationsserver/record/2290)
+```text
+Verified six families: 1,080 student and 180 teacher metric rows, paired intervals, and 210 timing logs.
+```
 
-동일한 연구 ID 체계를 사용하는 새 평가 집단은 [중복 검사 방법](docs/REPRODUCIBILITY.md#독립-평가-전-참여자-id-확인)을 참고하세요.
+CI runs the same commands on Python 3.12. The original training environment was Windows, Python 3.14.7, PyTorch 2.14.0+cpu, NumPy 2.5.3 ([environment_versions.json](semg_distillation_study/environment_versions.json)).
+
+Retraining requires the local archive `SEMG_SIX_FAMILY_FULL.zip` (SHA-256 `9ac6424b4798c5a22e4df997d5a155fd34430e92c2e35ec2e3c914612e4fb8e4`). After unpacking, run these from that archive's `semg_distillation_study` folder:
+
+```sh
+python -B run_six_family.py
+python -B audit_six_family.py
+python -B report_six_family.py
+python -B verify_six_family_examples.py
+```
+
+Holdout ID overlap check, only for cohorts that reuse the same numeric study IDs. Keep the ID file outside the repository:
+
+```sh
+python scripts/check_holdout.py ../candidate_ids.txt --expected 10
+```
+
+Use `--expected 20` for a 20-person cohort. This checks ID overlap only.
+
+Details, archive hashes, and remaining independent-test steps: [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
+
+## Repository structure
+
+```text
+.
+├── README.md                          English landing page
+├── README.ko.md                       Korean landing page
+├── README.en.md                       Short English summary
+├── docs/
+│   ├── REPRODUCIBILITY.md             Table recompute, archives, holdout ID check
+│   └── MANUSCRIPT.md                  Research question and remaining independent test
+├── results/six-family/                Verified tables, figure, protocol, timing logs
+├── scripts/
+│   ├── verify_results.py              Recompute MAE/RMSE, intervals, and timings
+│   ├── check_holdout.py               Local participant-ID overlap check
+│   └── test_holdout.py                Holdout-check unit tests
+├── semg_distillation_study/           Training, audit, and reporting code
+├── toro_elbow_angle_kci/              Separate 10-person Toro LOSO study
+└── 2026-12-04/                        Archived Toro elbow-angle snapshot
+```
+
+## Separate studies
+
+The tables on this page use Mechtenberg et al. (2023) and participant-level development CV. The [Toro study](2026-12-04/README.md) and [`toro_elbow_angle_kci/`](toro_elbow_angle_kci/README.md) use a different dataset, channels, and evaluation protocol. Those errors belong in their own reports.
+
+## Data
+
+Development features come from the public Mechtenberg, Grimmelsmann, Meyer, and Schneider (2023) recordings: [doi:10.57720/2290](https://doi.org/10.57720/2290). The dataset is released under CC BY 4.0. No repository software license file is present.
+
+## Citation
+
+If you use the archived comparison, cite this repository and the source dataset:
+
+```text
+Mechtenberg M, Grimmelsmann N, Meyer HG, Schneider A.
+Surface Electromyographic Recordings of the Biceps and Triceps Brachii
+for Various Postures, Motion Velocities and Load Conditions.
+FH Bielefeld; 2023. doi:10.57720/2290
+```

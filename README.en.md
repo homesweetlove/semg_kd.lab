@@ -1,6 +1,6 @@
 # Estimating elbow angle from surface EMG
 
-[한국어](README.md) · [Results](results/six-family/comparison.csv) · [Reproduction notes](docs/REPRODUCIBILITY.md) · [Automated checks](https://github.com/homesweetlove/semg_kd.lab/actions/workflows/verify-results.yml) · [Interactive model comparison](https://homesweetlove.github.io/work.html#semg)
+[Full README](README.md) · [한국어](README.ko.md) · [Results](results/six-family/comparison.csv) · [Reproduction notes](docs/REPRODUCIBILITY.md) · [Automated checks](https://github.com/homesweetlove/semg_kd.lab/actions/workflows/verify-results.yml) · [Interactive model comparison](https://homesweetlove.github.io/work.html#semg)
 
 Does a compact model estimate elbow angle more accurately when trained with predictions from a larger model of the same family? Each comparison keeps the student architecture fixed and varies how it is trained.
 
